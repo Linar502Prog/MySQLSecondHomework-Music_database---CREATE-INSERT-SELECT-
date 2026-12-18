@@ -1,47 +1,47 @@
-create table if not exists Музыкальные_жанры(
-	music_janr_id serial primary key,
-	JanrName varchar(40) not null
+CREATE TABLE IF NOT EXISTS music_genres(
+	music_genre_id serial PRIMARY KEY,
+	genre_name varchar(40) NOT NULL
 );
 
-create table if not exists Исполнители(
-	singers_id serial primary key,
-	NickName varchar(50) not null
+CREATE TABLE IF NOT EXISTS performers(
+	performer_id serial PRIMARY KEY,
+	nickname varchar(50) NOT NULL
 );
 
-create table if not exists Жанры_исполнителей(
-	music_janr_id integer references Музыкальные_жанры(music_janr_id),
-	singers_id integer references Исполнители(singers_id),
-	constraint pk primary key (music_janr_id,singers_id)
+CREATE TABLE IF NOT EXISTS performer_genres(
+	music_genre_id integer REFERENCES music_genres(music_genre_id),
+	performer_id integer REFERENCES performers(performer_id),
+	CONSTRAINT pk PRIMARY KEY (music_genre_id,performer_id)
 );
 
-create table if not exists Альбомы(
-	Album_id serial primary key,
-	Album_Name varchar(50) not null,
-	Album_year integer not null
+CREATE TABLE IF NOT EXISTS albums(
+	album_id serial PRIMARY KEY,
+	album_name varchar(50) NOT NULL,
+	album_year integer NOT NULL
 );
 
 
-create table if not exists Альбомы_исполнителей(
-	singers_id integer references Исполнители(singers_id),
-	Album_id integer references Альбомы(Album_id),
-	constraint pk1 primary key(singers_id, Album_id)
+CREATE TABLE IF NOT EXISTS performer_albums(
+	performer_id integer REFERENCES performers(performer_id),
+	album_id integer REFERENCES albums(album_id),
+	CONSTRAINT pk1 PRIMARY KEY(performer_id, album_id)
 );
 
-create table if not exists Треки(
-	Track_id serial primary key,
-	Track_Name varchar(50) not null,
-	Track_Time integer not null,
-	Track_Album integer not null references Альбомы(Album_id)
+CREATE TABLE IF NOT EXISTS tracks(
+	track_id serial PRIMARY KEY,
+	track_name varchar(50) NOT NULL,
+	track_time integer NOT NULL,
+	track_album integer NOT NULL REFERENCES albums(album_id)
 );
 
-create table if not exists Сборник(
-	collection_id serial primary key,
-	Collection_Name varchar(50) not null,
-	Collection_years integer not null
+CREATE TABLE IF NOT EXISTS collections(
+	collection_id serial PRIMARY KEY,
+	collection_name varchar(50) NOT NULL,
+	collection_year integer NOT NULL
 );
 
-create table if not exists Треки_из_сборников(
-	Track_id integer references Треки(Track_id),
-	collection_id integer references Сборник(collection_id),
-	constraint pk2 primary key (Track_id,collection_id)
+CREATE TABLE IF NOT EXISTS tracks_from_collection(
+	track_id integer REFERENCES tracks(track_id),
+	collection_id integer REFERENCES collections(collection_id),
+	CONSTRAINT pk2 PRIMARY KEY (track_id,collection_id)
 );

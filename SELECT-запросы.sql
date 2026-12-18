@@ -1,104 +1,104 @@
 --ЗАДАНИЕ2
 --1
-select Track_Name,Track_Time from Треки
-order by Track_Time desc limit 1;
+SELECT track_name,track_time FROM tracks
+ORDER BY track_time DESC LIMIT 1;
 
 --2
-select Track_Name from Треки
-where Track_Time>=3.5*60;
+SELECT track_name FROM tracks
+WHERE track_time>=3.5*60;
 
 --3
-select Collection_Name from Сборник
-where Collection_years>=2018 and Collection_years<=2020;
+SELECT collection_name FROM collections
+WHERE collection_year>=2018 AND collection_year<=2020;
 
 --4
-select NickName from Исполнители
-where NickName not like '% %';
+SELECT nickname FROM performers
+WHERE nickname NOT LIKE '% %';
 
 --5
-select Track_Name from Треки
-where Track_Name ilike '%my%';
+SELECT track_name FROM tracks
+WHERE track_name ILIKE '%my%';
 
 --ЗАДАНИЕ3
 --1
-select count(singers_id) from Жанры_исполнителей
-where music_janr_id = 1;
+SELECT count(performer_id) FROM performer_genres
+WHERE music_genre_id = 1;
 
-select count(singers_id) from Жанры_исполнителей
-where music_janr_id = 2;
+SELECT count(performer_id) FROM performer_genres
+WHERE music_genre_id = 2;
 
-select count(singers_id) from Жанры_исполнителей
-where music_janr_id = 3;
+SELECT count(performer_id) FROM performer_genres
+WHERE music_genre_id = 3;
 
-select count(singers_id) from Жанры_исполнителей
-where music_janr_id = 4;
+SELECT count(performer_id) FROM performer_genres
+WHERE music_genre_id = 4;
 
 --2
-select count(Track_Name) from Треки, Альбомы
-where Track_Album = Album_id and (Album_year= 2019 or Album_year=2020);
+SELECT count(track_name) FROM tracks, albums
+WHERE track_album = album_id AND (album_year= 2019 OR album_year=2020);
 
 --3
-select Track_Album, avg(Track_Time) from Треки
-group by Track_Album
-order by Track_Album;
+SELECT track_album, avg(track_time) FROM tracks
+GROUP BY track_album
+ORDER BY track_album;
 
 --4
-select NickName from Исполнители
-where singers_id not in (
-select singers_id from Альбомы_исполнителей, Альбомы
-where Album_year = 2020 and Альбомы_исполнителей.Album_id = Альбомы.Album_id
+SELECT nickname FROM performers
+WHERE performer_id NOT IN (
+SELECT performer_id FROM performer_albums, albums
+WHERE album_year = 2020 AND performer_albums.album_id = albums.album_id
 );
 
 --5
-select Collection_Name from Сборник
-where collection_id in (
-select collection_id from Треки_из_сборников, Треки
-where Треки_из_сборников.Track_id = Треки.Track_id and Track_Album in (
-select Альбомы_исполнителей.Album_id from Альбомы, Альбомы_исполнителей
-where Альбомы.Album_id = Альбомы_исполнителей.Album_id and singers_id in (
-select singers_id from Исполнители
-where NickName = 'Кино'
+SELECT collection_name FROM collections
+WHERE collection_id IN (
+SELECT collection_id FROM tracks_from_collection, tracks
+WHERE tracks_from_collection.track_id = tracks.track_id AND track_album IN (
+SELECT performer_albums.album_id FROM albums, performer_albums
+WHERE albums.album_id = performer_albums.album_id AND performer_id IN (
+SELECT performer_id FROM performers
+WHERE nickname = 'Кино'
 )
 )
 );
 
 --Задание4*
 --1
-select Album_Name from Альбомы
-where Album_id in (
-select Album_id from Альбомы_исполнителей
-where singers_id in (
-select singers_id from Жанры_исполнителей
-group by singers_id
-having count(music_janr_id) > 1
+SELECT album_name FROM albums
+WHERE album_id IN (
+SELECT album_id FROM performer_albums
+WHERE performer_id IN (
+SELECT performer_id FROM performer_genres
+GROUP BY performer_id
+HAVING count(music_genre_id) > 1
 )
 );
 
 --2
-select Track_Name from Треки
-where Track_id not in (
-select Track_id from Треки_из_сборников
+SELECT track_name FROM tracks
+WHERE track_id NOT IN (
+SELECT track_id FROM tracks_from_collection
 );
 
 --3
-select NickName from Исполнители
-where singers_id in(
-select singers_id from Альбомы_исполнителей
-where Album_id in (
-select Track_Album from Треки
-where Track_Time in (
-select min(Track_Time) from Треки
+SELECT nickname FROM performers
+WHERE performer_id IN(
+SELECT performer_id FROM performer_albums
+WHERE album_id IN (
+SELECT track_album FROM tracks
+WHERE track_time IN (
+SELECT min(track_time) FROM tracks
 )
 )
 );
 
 --4
-select Album_Name from Альбомы
-where Album_id in (
-select Track_Album from Треки
-group by Track_Album
-having count(Track_id) = (select min(cur_co) from
-(select count(Track_Album) as cur_co from Треки
-group by Track_Album
+SELECT album_name FROM albums
+WHERE album_id IN (
+SELECT track_album FROM tracks
+GROUP BY track_album
+HAVING count(track_id) = (SELECT min(cur_co) FROM
+(SELECT count(track_album) AS cur_co FROM tracks
+GROUP BY track_album
 ))
 );

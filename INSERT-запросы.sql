@@ -1,217 +1,217 @@
 --ЗАДАНИЕ1
 --Добавление исполнителей
-insert into Исполнители(NickName)
-values('Егор Крид');
+INSERT INTO performers(nickname)
+VALUES('Егор Крид');
 
-insert into Исполнители(NickName)
-values('Макс Корж');
+INSERT INTO performers(nickname)
+VALUES('Макс Корж');
 
-insert into Исполнители(NickName)
-values('Villian');
+INSERT INTO performers(nickname)
+VALUES('Villian');
 
-insert into Исполнители(NickName)
-values('Кино');
+INSERT INTO performers(nickname)
+VALUES('Кино');
 
-insert into Исполнители(NickName)
-values('Ваня Дмитриенко');
+INSERT INTO performers(nickname)
+VALUES('Ваня Дмитриенко');
 
-insert into Исполнители(NickName)
-values('Toxi$');
+INSERT INTO performers(nickname)
+VALUES('Toxi$');
 
-insert into Исполнители(NickName)
-values('MORGENSTERN');
+INSERT INTO performers(nickname)
+VALUES('MORGENSTERN');
 --Добавление жанров
-insert into Музыкальные_жанры(JanrName)
-values('Хип-хоп');
+INSERT INTO music_genres(genre_name)
+VALUES('Хип-хоп');
 
-insert into Музыкальные_жанры(JanrName)
-values('Рэп');
+INSERT INTO music_genres(genre_name)
+VALUES('Рэп');
 
-insert into Музыкальные_жанры(JanrName)
-values('Рок');
+INSERT INTO music_genres(genre_name)
+VALUES('Рок');
 
-insert into Музыкальные_жанры(JanrName)
-values('Поп');
+INSERT INTO music_genres(genre_name)
+VALUES('Поп');
 
 --Добавление альбомов
-insert into Альбомы(Album_Name,Album_year)
-values('Меньше чем три', 2024);
+INSERT INTO albums(album_name,album_year)
+VALUES('Меньше чем три', 2024);
 
-insert into Альбомы(Album_Name,Album_year)
-values('Красивое Зло', 2026);
+INSERT INTO albums(album_name,album_year)
+VALUES('Красивое Зло', 2026);
 
-insert into Альбомы(Album_Name,Album_year)
-values('Жить в кайф', 2013);
+INSERT INTO albums(album_name,album_year)
+VALUES('Жить в кайф', 2013);
 
-insert into Альбомы(Album_Name,Album_year)
-values('Звезда по имени Солнце', 1989);
+INSERT INTO albums(album_name,album_year)
+VALUES('Звезда по имени Солнце', 1989);
 
-insert into Альбомы(Album_Name,Album_year)
-values('Последний герой', 1989);
+INSERT INTO albums(album_name,album_year)
+VALUES('Последний герой', 1989);
 
-insert into Альбомы(Album_Name,Album_year)
-values('эмоции-последствия', 2025);
+INSERT INTO albums(album_name,album_year)
+VALUES('эмоции-последствия', 2025);
 
-insert into Альбомы(Album_Name,Album_year)
-values('MYLOVE', 2026);
+INSERT INTO albums(album_name,album_year)
+VALUES('MYLOVE', 2026);
 
-insert into Альбомы(Album_Name,Album_year)
-values('ЛЕГЕНДАРНАЯ ПЫЛЬ', 2020);
+INSERT INTO albums(album_name,album_year)
+VALUES('ЛЕГЕНДАРНАЯ ПЫЛЬ', 2020);
 
-select * from Альбомы;
---Треки
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('Чувство Собственной Важности', 102, 2);
+SELECT * FROM albums;
+--tracks
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('Чувство Собственной Важности', 102, 2);
 
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('Общество Мертвых Поэтов', 127, 2);
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('Общество Мертвых Поэтов', 127, 2);
 
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('Malo', 135, 1);
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('Malo', 135, 1);
 
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('Одиноко', 138, 1);
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('Одиноко', 138, 1);
 
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('Жить в кайф', 174, 3);
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('Жить в кайф', 174, 3);
 
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('Перемен', 293, 5);
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('Перемен', 293, 5);
 
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('Звезда по имени Солнце', 226, 4);
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('Звезда по имени Солнце', 226, 4);
 
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('Без обид', 127, 6);
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('Без обид', 127, 6);
 
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('MYLOVE', 154, 7);
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('MYLOVE', 154, 7);
 
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('Я ПЫЛЬ', 108, 8);
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('Я ПЫЛЬ', 108, 8);
 
-insert into Треки(Track_Name,Track_Time,Track_Album)
-values('ОНА-ОНО', 98, 8);
+INSERT INTO tracks(track_name,track_time,track_album)
+VALUES('ОНА-ОНО', 98, 8);
 
---Сборники
-insert into Сборник(Collection_Name,Collection_years)
-values('Мой 2019',2019);
+--collectionи
+INSERT INTO collections(collection_name,collection_year)
+VALUES('Мой 2019',2019);
 
-insert into Сборник(Collection_Name,Collection_years)
-values('Русский рок',2000);
+INSERT INTO collections(collection_name,collection_year)
+VALUES('Русский рок',2000);
 
-insert into Сборник(Collection_Name,Collection_years)
-values('Искра года',2026);
+INSERT INTO collections(collection_name,collection_year)
+VALUES('Искра года',2026);
 
-insert into Сборник(Collection_Name,Collection_years)
-values('Дискотека',2026);
+INSERT INTO collections(collection_name,collection_year)
+VALUES('Дискотека',2026);
 
 --Жанры исполнителей
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(1,1);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(1,1);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(4,1);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(4,1);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(4,2);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(4,2);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(2,2);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(2,2);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(2,3);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(2,3);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(1,3);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(1,3);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(3,4);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(3,4);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(1,5);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(1,5);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(4,5);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(4,5);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(1,6);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(1,6);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(2,6);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(2,6);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(4,6);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(4,6);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(2,7);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(2,7);
 
-insert into Жанры_исполнителей(music_janr_id,singers_id)
-values(1,7);
---Альбомы_исполнителей
-insert into Альбомы_исполнителей(singers_id, Album_id)
-values(1,1);
+INSERT INTO performer_genres(music_genre_id,performer_id)
+VALUES(1,7);
+--performer_albums
+INSERT INTO performer_albums(performer_id, album_id)
+VALUES(1,1);
 
-insert into Альбомы_исполнителей(singers_id, Album_id)
-values(2,3);
+INSERT INTO performer_albums(performer_id, album_id)
+VALUES(2,3);
 
-insert into Альбомы_исполнителей(singers_id, Album_id)
-values(3,2);
+INSERT INTO performer_albums(performer_id, album_id)
+VALUES(3,2);
 
-insert into Альбомы_исполнителей(singers_id, Album_id)
-values(4,4);
+INSERT INTO performer_albums(performer_id, album_id)
+VALUES(4,4);
 
-insert into Альбомы_исполнителей(singers_id, Album_id)
-values(4,5);
+INSERT INTO performer_albums(performer_id, album_id)
+VALUES(4,5);
 
-insert into Альбомы_исполнителей(singers_id, Album_id)
-values(5,6);
+INSERT INTO performer_albums(performer_id, album_id)
+VALUES(5,6);
 
-insert into Альбомы_исполнителей(singers_id, Album_id)
-values(6,7);
+INSERT INTO performer_albums(performer_id, album_id)
+VALUES(6,7);
 
-insert into Альбомы_исполнителей(singers_id, Album_id)
-values(7,8);
+INSERT INTO performer_albums(performer_id, album_id)
+VALUES(7,8);
 
---Треки_из_сборников
-insert into Треки_из_сборников(Track_id, collection_id)
-values(5,1);
+--tracks_from_collection
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(5,1);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(6,1);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(6,1);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(7,1);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(7,1);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(6,2);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(6,2);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(7,2);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(7,2);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(1,3);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(1,3);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(2,3);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(2,3);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(3,4);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(3,4);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(9,4);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(9,4);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(8,4);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(8,4);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(5,4);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(5,4);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(6,4);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(6,4);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(11,4);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(11,4);
 
-insert into Треки_из_сборников(Track_id, collection_id)
-values(12,4);
+INSERT INTO tracks_from_collection(track_id, collection_id)
+VALUES(12,4);
